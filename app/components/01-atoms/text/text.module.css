@@ -1,0 +1,7 @@
+@layer atoms {
+	.base {
+		color: var(--grey-1000);
+		font-family: var(--font-main);
+		line-height: 1.5;
+	}
+}

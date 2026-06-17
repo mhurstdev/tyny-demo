@@ -1,0 +1,123 @@
+@layer atoms {
+	.button {
+		align-items: center;
+		border: 1px solid;
+		border-radius: var(--radius-s);
+		display: inline-flex;
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		gap: var(--spacing-sm);
+		padding-block: var(--spacing-sm);
+		padding-inline: var(--spacing-md) var(--spacing-lg);
+		text-decoration: none;
+	}
+
+	.primary {
+		background-color: var(--primary-500);
+		border-color: var(--primary-500);
+		color: var(--system-light);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--primary-400);
+			border-color: var(--primary-400);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--primary-400);
+			outline-offset: 2px;
+		}
+
+		&:active {
+			background-color: var(--primary-600);
+			border-color: var(--primary-600);
+		}
+
+		&:disabled {
+			background-color: var(--primary-300);
+			border-color: var(--primary-300);
+			cursor: not-allowed;
+		}
+	}
+
+	.secondary {
+		background-color: var(--system-light);
+		border-color: var(--primary-500);
+		color: var(--primary-500);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--primary-100);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--primary-500);
+			outline-offset: 2px;
+		}
+
+		&:active {
+			background-color: var(--primary-200);
+		}
+
+		&:disabled {
+			border-color: var(--primary-300);
+			cursor: not-allowed;
+		}
+	}
+
+	.declined {
+		background-color: var(--danger-500);
+		border-color: var(--danger-500);
+		color: var(--system-light);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--danger-400);
+			border-color: var(--danger-400);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--danger-500);
+			outline-offset: 2px;
+		}
+
+		&:active {
+			background-color: var(--danger-600);
+			border-color: var(--danger-600);
+		}
+
+		&:disabled {
+			background-color: var(--danger-300);
+			border-color: var(--danger-300);
+			cursor: not-allowed;
+		}
+	}
+
+	.approved {
+		background-color: var(--success-500);
+		border-color: var(--success-500);
+		color: var(--system-light);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--success-400);
+			border-color: var(--success-400);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--success-500);
+			outline-offset: 2px;
+		}
+
+		&:active {
+			background-color: var(--success-600);
+			border-color: var(--success-600);
+		}
+
+		&:disabled {
+			background-color: var(--success-300);
+			border-color: var(--success-300);
+			cursor: not-allowed;
+		}
+	}
+}

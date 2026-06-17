@@ -1,0 +1,14 @@
+@layer molecules {
+	.base {
+		align-items: center;
+		color: inherit;
+		display: flex;
+		justify-content: space-between;
+		padding-block: var(--spacing-xl);
+	}
+
+	nav > ul {
+		display: flex;
+		gap: var(--spacing-lg);
+	}
+}

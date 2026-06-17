@@ -1,0 +1,130 @@
+@layer base, layouts, templates, atoms, molecules, organisms;
+
+@import url('./variables.css');
+
+:root {
+	/* allows transitions in keyframes */
+
+	interpolate-size: allow-keywords;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	font-family: var(--font-main);
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+	/* stylelint-disable-next-line property-no-vendor-prefix */
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	background-color: var(--grey-100);
+	color: var(--grey-1000);
+	font-size: var(--font-size-m);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+
+@layer base {
+	:where(button) {
+		appearance: none;
+		background-color: transparent;
+		border: 0;
+		border-radius: 0;
+		padding: 0;
+	}
+
+	:where(h1, h2, h3, h4, h5, h6, p, ol, ul) {
+		margin-block: 0;
+	}
+
+	:where(ol, ul) {
+		list-style: none;
+		padding-inline: 0;
+	}
+
+	:where(a) {
+		color: var(--grey-1000);
+
+		&:focus-visible {
+			outline: 2px solid var(--grey-1000);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.srOnly {
+	block-size: 1px;
+	clip-path: inset(50%);
+	inline-size: 1px;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+}
+
+.wrapper,
+.card {
+	margin-inline: auto;
+	max-inline-size: var(--container-width);
+}
+
+.card {
+	background-color: var(--system-light);
+	border-radius: var(--radius-m);
+	padding-block: var(--container-padding);
+	padding-inline: var(--container-padding);
+}
+
+.heading3xl,
+.h1 {
+	font-size: var(--font-size-3xl);
+	font-weight: var(--font-weigth-semibold);
+	line-height: var(--line-height-2xl);
+}
+
+.heading2xl,
+.h2 {
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weigth-semibold);
+	line-height: var(--line-height-xl);
+}
+
+.headingXl,
+.h3 {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weigth-semibold);
+	line-height: var(--line-height-xl);
+}
+
+.typoL {
+	font-size: var(--font-size-l);
+	line-height: var(--line-height-l);
+}
+
+.typoM,
+.body {
+	font-size: var(--font-size-m);
+	line-height: var(--line-height-m);
+}
+
+.typoS,
+.caption {
+	font-size: var(--font-size-s);
+	line-height: var(--line-height-s);
+}

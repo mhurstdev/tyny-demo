@@ -1,0 +1,240 @@
+.wrap {
+	color: #0f172a;
+	font-family: ui-sans-serif, system-ui, sans-serif;
+	overflow-x: auto;
+	padding: 24px;
+}
+
+.table {
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.head {
+	border-block-end: 2px solid #e2e8f0;
+	color: #475569;
+	font-weight: 600;
+	padding: 8px 12px;
+	text-align: start;
+}
+
+.yearHead {
+	text-align: end;
+}
+
+/* Grand-total (all media) row — sits above every media type. */
+.grandRow {
+	background: #e2e8f0;
+	border-block-end: 1px solid #cbd5e1;
+	border-block-start: 2px solid #cbd5e1;
+}
+
+/* Media-type (total) row */
+.mediaRow {
+	background: #f1f5f9;
+	border-block-start: 2px solid #e2e8f0;
+}
+
+.mediaName {
+	font-weight: 700;
+	padding: 8px 12px;
+	text-align: start;
+}
+
+.category {
+	color: #64748b;
+	padding: 8px 12px;
+	text-align: start;
+}
+
+.total {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	padding: 8px 12px;
+	text-align: end;
+}
+
+/* Sub-type (input) rows */
+.subRow {
+	border-block-end: 1px solid #f1f5f9;
+}
+
+.subName {
+	color: #334155;
+	font-weight: 500;
+	padding: 6px 12px 6px 28px;
+	text-align: start;
+}
+
+.cell {
+	border-block-end: 1px solid #f1f5f9;
+	padding: 4px 12px;
+	transition: background-color 120ms ease;
+}
+
+/* The cell currently under the cursor — the value you'd edit. */
+.hovered {
+	background: #c7d2fe;
+}
+
+/* A whole data-point cell that recomputes when you edit the hovered cell
+   (i.e. a media-type total). Inset so the ring sits inside the cell. */
+.affected {
+	outline: 2px solid #6366f1;
+	outline-offset: -2px;
+}
+
+/* A YOY percentage that recomputes — rings just the badge, not the value
+   next to it. outline (not border/bg) so it never shifts the layout. */
+.affectedBadge {
+	border-radius: 3px;
+	outline: 2px solid #6366f1;
+	outline-offset: 2px;
+}
+
+/* Input stacked on top, YOY below — both right-aligned to a shared gutter. */
+.cellInner {
+	align-items: flex-end;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.input {
+	background: transparent;
+	border: none;
+	color: inherit;
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	inline-size: 60px;
+	padding: 2px 0;
+	text-align: end;
+}
+
+.input:focus {
+	border-radius: 4px;
+	outline: 2px solid #6366f1;
+	outline-offset: 1px;
+}
+
+.yoy {
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* Read-only market-share figure beneath the value/YOY. */
+.share {
+	color: #6366f1;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.yoyUp {
+	color: #16a34a;
+}
+
+.yoyDown {
+	color: #dc2626;
+}
+
+.error {
+	background: #fef2f2;
+	color: #dc2626;
+}
+
+/* ── Validation states (Steps 1–2) ───────────────────────────── */
+
+/* Error wins; warning only shows when there's no error (validateCell already
+   guarantees this, the colours just mirror it). */
+.cellError {
+	background: #fef2f2;
+	color: #dc2626;
+}
+
+.cellWarning {
+	background: #fffbeb;
+	color: #b45309;
+}
+
+/* The message under a value/total. Wraps within the column; full text is also
+   on the cell's title attribute. */
+.message {
+	font-size: 11px;
+	line-height: 1.3;
+	max-inline-size: 120px;
+	text-align: end;
+}
+
+.messageError {
+	color: #dc2626;
+}
+
+.messageWarning {
+	color: #b45309;
+}
+
+/* A YOY whose dependency is invalid — small marker, message in the tooltip. */
+.yoyError {
+	color: #dc2626;
+}
+
+/* Demo hint + legend above the grid (safe to delete in production). */
+.hint {
+	color: #64748b;
+	font-size: 12px;
+	line-height: 1.5;
+	margin: 0 0 14px;
+	max-inline-size: 640px;
+}
+
+.legend {
+	display: inline-flex;
+	gap: 14px;
+	margin-inline-start: 10px;
+	vertical-align: middle;
+}
+
+.legendItem {
+	align-items: center;
+	display: inline-flex;
+	gap: 5px;
+}
+
+.dot {
+	block-size: 9px;
+	border-radius: 2px;
+	display: inline-block;
+	inline-size: 9px;
+}
+
+.dotError {
+	background: #fca5a5;
+}
+
+.dotWarning {
+	background: #fcd34d;
+}
+
+/* Editable YOY input (Step 3 — inverse-solve). */
+.yoyInput {
+	background: transparent;
+	border: none;
+	color: inherit;
+	font: inherit;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	inline-size: 54px;
+	padding: 0;
+	text-align: end;
+}
+
+.yoyInput:focus {
+	border-radius: 3px;
+	outline: 1px solid #6366f1;
+	outline-offset: 1px;
+}
